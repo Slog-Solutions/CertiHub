@@ -43,6 +43,7 @@ import JoinUsForm from "../Joinusform"; // Import the new component
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/#services", label: "Services" },
+  { href: "/launching-soon", label: "Launching Soon" },
   { href: "/#resources", label: "Resources" },
   { href: "/user", label: "Candidate Portal" },
   { href: "/mentors", label: "Slog Ascend" },
@@ -364,22 +365,29 @@ export default function Header() {
                     </div>
                   </div>
                 </div>
-              ) : item.label === "Blog" ? (
+              ) : item.label === "Blog" || item.label === "Launching Soon" ? (
                 <Link
                   key={item.label}
                   href={item.href}
-                  aria-label="Blog (New)"
+                  aria-label={item.label === "Blog" ? "Blog (New)" : item.label}
                   className="text-sm font-bold text-white hover:text-cyan-600 py-2 flex items-center gap-1"
                 >
                   {/* Badge sits outside the clipped wave container so it stays fixed */}
                   <span className="relative inline-flex items-center">
-                    <WaveLabel text="Blog" />
-                    <span
-                      className="absolute -top-2 -right-5 bg-cyan-500 text-[9px] font-bold text-white px-1 py-0.5 rounded-full leading-none pointer-events-none"
-                      aria-hidden="true"
-                    >
-                      NEW
-                    </span>
+                    <WaveLabel text={item.label} />
+                    {item.label === "Launching Soon" ? (
+                      <span className="absolute -top-1 -right-3 flex h-2.5 w-2.5 pointer-events-none" aria-hidden="true">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4D6A] opacity-75" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E01E42]" />
+                      </span>
+                    ) : (
+                      <span
+                        className="absolute -top-2 -right-5 bg-cyan-500 text-[9px] font-bold text-white px-1 py-0.5 rounded-full leading-none pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        NEW
+                      </span>
+                    )}
                   </span>
                 </Link>
               ) : (

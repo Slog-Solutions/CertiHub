@@ -11,6 +11,7 @@ import gemImg from '../../assets/GeM.png';
 const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/development", label: "Development" },
+  { href: "/launching-soon", label: "Launching Soon · ParkYourVehicles" },
   { href: "/training", label: "Corporate & Government Trainings" },
   { href: "/outbound", label: "Outbound Training" },
   { href: "/defence", label: "Ministry of Defence" },
