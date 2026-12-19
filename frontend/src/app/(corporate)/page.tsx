@@ -11,6 +11,7 @@ import AiSuggester from '@/components/sections/ai-suggester';
 import Purpose from '@/components/sections/purpose';
 import PurposeSection from '@/components/sections/purpose';
 import ClientsSection from '@/components/sections/ClientsSection';
+import ParkYourVehicleSpotlight from '@/components/products/ParkYourVehicleSpotlight';
 
 export const metadata: Metadata = {
   title: 'Slog Solutions | Best IT Solutions & Training in Dehradun',
@@ -37,6 +38,7 @@ export default function Home() {
         {/* <WhyChooseUs /> */}
         <Partners />
         <PurposeSection />
+        <ParkYourVehicleSpotlight />
         <ClientsSection />
         {/* <About /> */}
         {/*<Testimonials /> */}
